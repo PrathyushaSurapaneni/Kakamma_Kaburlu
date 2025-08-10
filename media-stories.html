@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Stories - Kakamma Kaburlu</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Media Stories - PDF documents and media content from Kakamma Kaburlu">
+</head>
+<body>
+    <!-- Hero Section with integrated navigation -->
+    <section class="hero" id="home">
+        <!-- Hero Navigation -->
+        <div class="hero-nav">
+            <a href="index.html" class="hero-nav-link">Home</a>
+            <a href="facebook-posts.html" class="hero-nav-link">Facebook Posts</a>
+            <a href="media-articles.html" class="hero-nav-link active">Media Stories</a>
+            <a href="index.html#about" class="hero-nav-link">About</a>
+            <a href="#" class="hero-nav-link" onclick="showAdminLogin()">Admin</a>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Kakamma Kaburlu</h1>
+                <p class="hero-subtitle">PDF Documents & Media Stories</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media Stories Section -->
+    <section class="media-section" id="media">
+        <div class="container">
+            <h2 class="section-title">Media Stories & Documents</h2>
+            <div class="media-controls">
+                <div class="media-filters">
+                    <button class="filter-btn active" data-category="all">All Categories</button>
+                    <button class="filter-btn" data-category="literature">Literature</button>
+                    <button class="filter-btn" data-category="stories">Stories</button>
+                    <button class="filter-btn" data-category="articles">Articles</button>
+                    <button class="filter-btn" data-category="documents">Documents</button>
+                </div>
+                <div class="media-search">
+                    <input type="text" id="media-search-input" placeholder="Search PDFs..." />
+                    <button id="media-search-btn">🔍</button>
+                </div>
+            </div>
+            <div class="media-grid" id="media-grid">
+                <div class="loading" id="media-loading-indicator">
+                    <div class="spinner"></div>
+                    <p>Loading media stories...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Login</h2>
+            <div id="admin-login-form">
+                <input type="password" id="admin-password" placeholder="Enter admin password" />
+                <button onclick="adminLogin()">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <script src="js/api-service.js"></script>
+    <script src="js/article-system.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kakamma Kaburlu - Latest Articles & Stories</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Kakamma Kaburlu - Your source for engaging articles and stories from Facebook and other sources">
+    
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+</head>
+<body>
+    <!-- Hero Section with integrated navigation -->
+    <section class="hero" id="home">
+        <!-- Hero Navigation -->
+        <div class="hero-nav">
+            <a href="index.html" class="hero-nav-link active">Home</a>
+            <a href="facebook-posts.html" class="hero-nav-link">Facebook Posts</a>
+            <a href="media-stories.html" class="hero-nav-link">Media Stories</a>
+            <a href="#about" class="hero-nav-link">About</a>
+            <a href="#" class="hero-nav-link" onclick="showAdminLogin()">Admin</a>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Kakamma Kaburlu</h1>
+                <p class="hero-subtitle">Your Gateway to Stories, Articles, and Community Content</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Overview Section -->
+    <section class="home-overview">
+        <div class="container">
+            <h2 class="section-title">Explore Our Content</h2>
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="content-icon">📱</div>
+                    <h3>Facebook Posts</h3>
+                    <p>Latest articles and stories shared on our Facebook page. Stay updated with fresh content from our community.</p>
+                    <a href="facebook-posts.html" class="content-btn">View Facebook Posts</a>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">📄</div>
+                    <h3>Media Stories</h3>
+                    <p>Collection of PDF documents, literary works, and downloadable resources for our readers.</p>
+                    <a href="media-stories.html" class="content-btn">Browse Media Stories</a>
+                </div>
+                
+                <div class="content-card">
+                    <div class="content-icon">ℹ️</div>
+                    <h3>About Us</h3>
+                    <p>Learn more about Kakamma Kaburlu and our mission to bring quality content to our community.</p>
+                    <a href="#about" class="content-btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Kakamma Kaburlu</h2>
+            <div class="about-content">
+                <p>Kakamma Kaburlu is your source for engaging articles, stories, and content from our Facebook community and other sources. We curate and share interesting discussions, insights, and stories that matter to our community.</p>
+                <div class="features">
+                    <div class="feature">
+                        <h3>📱 Facebook Posts</h3>
+                        <p>Embedded Facebook posts with full interaction capabilities</p>
+                    </div>
+                    <div class="feature">
+                        <h3>📝 Original Articles</h3>
+                        <p>Curated articles and stories from various sources</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🌟 Community Driven</h3>
+                        <p>Content that resonates with our community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kakamma Kaburlu</h3>
+                    <p>Your source for engaging content and community stories from Telugu community.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#articles">Articles</a></li>
+                        <li><a href="#media">Media Articles</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="admin.html">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Stay connected for the latest updates and stories.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/ramadevi.jasty.9" target="_blank" class="social-link facebook">
+                            <span>📱</span> Facebook Page
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kakamma Kaburlu. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Article Modal -->
+    <div id="article-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <div class="modal-meta">
+                    <span id="modal-date"></span>
+                    <span id="modal-type"></span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="modal-image"></div>
+                <div id="modal-content"></div>
+                <div id="modal-facebook-embed"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">
+                <h2>Admin Access</h2>
+            </div>
+            <div class="modal-body">
+                <form id="admin-login-form">
+                    <div class="form-group">
+                        <label for="admin-password">Admin Password:</label>
+                        <input type="password" id="admin-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" 
+            src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <!-- Twitter Widgets -->
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    
+    <!-- Instagram Embeds -->
+    <script async src="//www.instagram.com/embed.js"></script>
+
+    <!-- Main Scripts -->
+    <script src="js/api-service.js"></script>
+    <script src="js/article-system.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

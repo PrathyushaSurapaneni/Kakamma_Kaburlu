@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Posts - Kakamma Kaburlu</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Facebook Posts - Latest articles and stories from Kakamma Kaburlu Facebook page">
+    
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+</head>
+<body>
+    <!-- Hero Section with integrated navigation -->
+    <section class="hero" id="home">
+        <!-- Hero Navigation -->
+        <div class="hero-nav">
+            <a href="index.html" class="hero-nav-link">Home</a>
+            <a href="facebook-posts.html" class="hero-nav-link active">Facebook Posts</a>
+            <a href="media-stories.html" class="hero-nav-link">Media Stories</a>
+            <a href="index.html#about" class="hero-nav-link">About</a>
+            <a href="#" class="hero-nav-link" onclick="showAdminLogin()">Admin</a>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to Kakamma Kaburlu</h1>
+                <p class="hero-subtitle">Latest Facebook Posts & Social Media Content</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section class="articles-section" id="articles">
+        <div class="container">
+            <h2 class="section-title">Facebook Posts & Articles</h2>
+            <div class="articles-grid" id="articles-grid">
+                <div class="loading" id="loading-indicator">
+                    <div class="spinner"></div>
+                    <p>Loading Facebook posts...</p>
+                </div>
+            </div>
+            <button id="load-more" class="load-more-btn" style="display: none;">Load More Posts</button>
+        </div>
+    </section>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Login</h2>
+            <div id="admin-login-form">
+                <input type="password" id="admin-password" placeholder="Enter admin password" />
+                <button onclick="adminLogin()">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div id="article-modal" class="modal">
+        <div class="modal-content article-modal-content">
+            <span class="close">&times;</span>
+            <div id="article-modal-body">
+                <!-- Article content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <script src="js/api-service.js"></script>
+    <script src="js/article-system.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
